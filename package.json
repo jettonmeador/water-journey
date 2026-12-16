@@ -1,0 +1,12 @@
+{
+  "name": "water-journey",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The journey of a water droplet: a Tideline scrollytelling lesson on the water cycle",
+  "scripts": {
+    "check": "node scripts/check.cjs index.html"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

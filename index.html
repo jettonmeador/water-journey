@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The journey of a water droplet · Tideline Learning Studio</title>
+  <meta name="description" content="A scrolling grade 6 science lesson: follow one water droplet through evaporation, condensation, precipitation, runoff, groundwater and collection.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="lesson.css">
+  <link rel="stylesheet" href="scene.css">
+</head>
+<body class="tl-base">
+  <a class="skip-link" href="#quiz">Skip to the quiz</a>
+
+  <header class="tl-nav">
+    <div class="tl-nav__inner">
+      <a class="tl-nav__brand" href="#top"><img src="assets/logo-lockup.svg" alt="Tideline Learning Studio home"></a>
+      <ul class="tl-nav__links">
+        <li><a class="tl-nav__link" href="#story">The journey</a></li>
+        <li><a class="tl-nav__link" href="#quiz">Check your understanding</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="lesson-title">
+      <span class="tl-label">Grade 6 science · The water cycle</span>
+      <h1 id="lesson-title" class="tl-display">The journey of a <em>water droplet</em></h1>
+      <hr class="tl-accent-rule">
+      <p class="tl-lead">Follow one droplet from the ocean up into a cloud, down a mountain, under the ground and back to the sea. Scroll down, and the picture changes as you read.</p>
+      <p class="hero__meta">7 short stages and 3 questions. About 10 minutes.</p>
+      <a class="tl-btn tl-btn--primary" href="#stage-1" data-stage-link="1">Start the journey</a>
+    </section>
+
+    <section id="story" class="story" aria-label="The journey, in 7 stages">
+      <figure class="scene">
+        <nav class="stage-nav" aria-label="Stages">
+          <ol class="stage-nav__list">
+            <li><a class="stage-nav__link" href="#stage-1" data-stage-link="1"><span class="visually-hidden">Stage </span>1<span class="visually-hidden">: The water cycle</span></a></li>
+            <li><a class="stage-nav__link" href="#stage-2" data-stage-link="2"><span class="visually-hidden">Stage </span>2<span class="visually-hidden">: Evaporation</span></a></li>
+            <li><a class="stage-nav__link" href="#stage-3" data-stage-link="3"><span class="visually-hidden">Stage </span>3<span class="visually-hidden">: Condensation</span></a></li>
+            <li><a class="stage-nav__link" href="#stage-4" data-stage-link="4"><span class="visually-hidden">Stage </span>4<span class="visually-hidden">: Precipitation</span></a></li>
+            <li><a class="stage-nav__link" href="#stage-5" data-stage-link="5"><span class="visually-hidden">Stage </span>5<span class="visually-hidden">: Runoff</span></a></li>
+            <li><a class="stage-nav__link" href="#stage-6" data-stage-link="6"><span class="visually-hidden">Stage </span>6<span class="visually-hidden">: Groundwater</span></a></li>
+            <li><a class="stage-nav__link" href="#stage-7" data-stage-link="7"><span class="visually-hidden">Stage </span>7<span class="visually-hidden">: Collection</span></a></li>
+          </ol>
+          <p class="stage-nav__now" aria-hidden="true">The water cycle</p>
+        </nav>
+
+        <svg class="scene__art" id="scene" data-stage="1" viewBox="60 400 520 360" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="scene-desc" focusable="false">
+          <defs>
+            <pattern id="pebbles" width="46" height="34" patternUnits="userSpaceOnUse">
+              <ellipse class="s-pebble" cx="10" cy="9" rx="6" ry="4"/>
+              <ellipse class="s-pebble" cx="33" cy="25" rx="8" ry="5"/>
+            </pattern>
+            <pattern id="pores" width="30" height="26" patternUnits="userSpaceOnUse">
+              <ellipse class="s-pebble" cx="9" cy="8" rx="7" ry="4.5"/>
+              <ellipse class="s-pebble" cx="24" cy="20" rx="6" ry="4"/>
+              <circle class="s-pore" cx="22" cy="7" r="2.2"/>
+              <circle class="s-pore" cx="8" cy="20" r="2.2"/>
+            </pattern>
+            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+              <path class="s-arrowhead" d="M0 0L10 5L0 10z"/>
+            </marker>
+            <marker id="trail-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path class="s-trail-head" d="M0 0L10 5L0 10z"/>
+            </marker>
+            <clipPath id="ground-clip">
+              <path d="M440 558L2200 558L2200 1600L20 1600z"/>
+            </clipPath>
+          </defs>
+
+          <g class="world">
+            <!-- Sky -->
+            <rect class="s-sky" x="-1200" y="-1000" width="4000" height="1700"/>
+
+            <!-- Sun -->
+            <g transform="translate(170 130)">
+              <g class="sun-reach">
+                <g class="sun-rays">
+                  <path class="s-ray" d="M0 -82v-18M0 82v18M-82 0h-18M82 0h18M58 -58l13 -13M-58 58l-13 13M58 58l13 13M-58 -58l-13 -13"/>
+                </g>
+              </g>
+              <circle class="s-sun" r="56"/>
+            </g>
+
+            <!-- Sunlight warming the ocean (stage 2) -->
+            <g class="fx fx--beams">
+              <path class="beam" d="M190 210L232 520"/>
+              <path class="beam" d="M225 195L320 515"/>
+              <path class="beam" d="M150 212L150 520"/>
+            </g>
+
+            <!-- Mountain with snow cap -->
+            <path class="s-mountain" d="M600 562L760 380L930 170L1090 340L1150 310L1400 470L2200 520L2200 562z"/>
+            <path class="s-snow" d="M930 170L968 210L952 203L940 214L925 201L910 209L900 206z"/>
+
+            <!-- Ground cross-section: dry soil, water table, groundwater -->
+            <g clip-path="url(#ground-clip)">
+              <rect class="s-ground" x="0" y="558" width="2200" height="1100"/>
+              <rect x="0" y="558" width="2200" height="142" fill="url(#pebbles)"/>
+              <rect class="s-wet" x="0" y="700" width="2200" height="960"/>
+              <rect x="0" y="700" width="2200" height="960" fill="url(#pores)"/>
+              <path class="s-table" d="M380 700H2200"/>
+            </g>
+            <path class="s-surface" d="M440 558H2200"/>
+            <path class="s-grass" d="M470 556l-4 -9M476 556l2 -10M560 556l-3 -9M566 556l3 -9M1250 556l-3 -9M1256 556l3 -9"/>
+
+            <!-- A well on the foothill reaches down to the groundwater -->
+            <g>
+              <rect class="s-well" x="656" y="496" width="18" height="272"/>
+              <rect class="s-well-water" x="660" y="704" width="10" height="60"/>
+              <path class="s-well" d="M648 496h34v-14h-34z"/>
+              <path class="s-surface" d="M682 488l22 -14"/>
+            </g>
+
+            <!-- Ocean and shoreline waves -->
+            <path class="s-ocean" d="M-1200 556q40 -10 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0L440 556L440 560L20 1600L-1200 1600z"/>
+            <g class="waves">
+              <path class="s-wave" d="M40 610q12 -8 24 0M150 660q12 -8 24 0M300 620q12 -8 24 0M90 740q12 -8 24 0M230 790q12 -8 24 0M-60 680q12 -8 24 0M360 700q10 -7 20 0"/>
+            </g>
+
+            <!-- River down the mountain into the ocean -->
+            <path class="s-river" id="river" d="M877 238C860 290 840 330 820 370S760 470 700 530S620 557 560 557L440 558"/>
+            <g class="fx fx--flow">
+              <path class="flow-dash" d="M877 238C860 290 840 330 820 370S760 470 700 530S620 557 560 557L440 558"/>
+            </g>
+            <g class="fx fx--trickle">
+              <path class="trickle" d="M950 214C940 230 925 236 905 240"/>
+              <path class="trickle" d="M985 250C960 300 900 330 840 345"/>
+              <path class="trickle" d="M760 420C740 440 735 470 720 500"/>
+            </g>
+
+            <!-- Water soaking in, and groundwater flowing to the sea (stage 6) -->
+            <g class="fx fx--soak">
+              <path class="soak" d="M480 566V680" marker-end="url(#arrow)"/>
+              <path class="soak" d="M740 566V680" marker-end="url(#arrow)"/>
+              <path class="soak" d="M800 566V680" marker-end="url(#arrow)"/>
+            </g>
+            <g class="fx fx--underflow">
+              <path class="underflow" d="M900 800C760 805 600 790 410 735" marker-end="url(#arrow)"/>
+            </g>
+
+            <!-- Water vapor rising (stage 2) -->
+            <g class="fx fx--vapor">
+              <g class="vapor-wrap" transform="translate(200 520)"><path class="vapor-line" d="M0 0c-8 -10 8 -20 0 -30s8 -20 0 -30"/></g>
+              <g class="vapor-wrap" transform="translate(260 500)"><path class="vapor-line" d="M0 0c-8 -10 8 -20 0 -30s8 -20 0 -30"/></g>
+              <g class="vapor-wrap" transform="translate(340 515)"><path class="vapor-line" d="M0 0c-8 -10 8 -20 0 -30s8 -20 0 -30"/></g>
+              <g class="vapor-wrap" transform="translate(400 495)"><path class="vapor-line" d="M0 0c-8 -10 8 -20 0 -30s8 -20 0 -30"/></g>
+            </g>
+
+            <!-- The cloud -->
+            <g class="cloud">
+              <g class="cloud__shape">
+                <path class="s-cloud" d="M-100 30A32 32 0 0 1 -80 -20A44 44 0 0 1 -10 -50A40 40 0 0 1 60 -30A38 38 0 0 1 100 30z"/>
+                <g class="fx fx--gather">
+                  <g class="mini-wrap" style="--dx:-150px;--dy:40px"><circle class="mini" cx="-50" cy="5" r="6"/></g>
+                  <g class="mini-wrap" style="--dx:-90px;--dy:120px"><circle class="mini" cx="-20" cy="-15" r="6"/></g>
+                  <g class="mini-wrap" style="--dx:30px;--dy:140px"><circle class="mini" cx="15" cy="10" r="6"/></g>
+                  <g class="mini-wrap" style="--dx:140px;--dy:90px"><circle class="mini" cx="45" cy="-8" r="6"/></g>
+                  <g class="mini-wrap" style="--dx:170px;--dy:10px"><circle class="mini" cx="70" cy="12" r="6"/></g>
+                  <g class="mini-wrap" style="--dx:-130px;--dy:-60px"><circle class="mini" cx="-70" cy="15" r="6"/></g>
+                  <g class="mini-wrap" style="--dx:60px;--dy:-110px"><circle class="mini" cx="25" cy="-30" r="6"/></g>
+                  <g class="mini-wrap" style="--dx:-40px;--dy:-120px"><circle class="mini" cx="-35" cy="-28" r="6"/></g>
+                </g>
+              </g>
+              <g class="fx fx--rain">
+                <path class="rain-streak" d="M-70 50l-4 16"/>
+                <path class="rain-streak" d="M-45 70l-4 16"/>
+                <path class="rain-streak" d="M-20 48l-4 16"/>
+                <path class="rain-streak" d="M5 80l-4 16"/>
+                <path class="rain-streak" d="M30 55l-4 16"/>
+                <path class="rain-streak" d="M55 75l-4 16"/>
+                <path class="rain-streak" d="M80 50l-4 16"/>
+                <path class="rain-streak" d="M-58 100l-4 16"/>
+                <path class="rain-streak" d="M42 105l-4 16"/>
+              </g>
+            </g>
+
+            <!-- The whole journey, traced (stage 7). Built from the route in lesson.js -->
+            <g class="fx fx--trail"><path class="trail" id="trail" d="" marker-mid="url(#trail-arrow)"/></g>
+
+            <!-- The droplet -->
+            <g class="drop" id="drop" transform="translate(260 590)">
+              <g class="drop__bob">
+                <circle class="drop__ring" r="34"/>
+                <path class="drop__halo" d="M0 -24C5 -14 14 -6 14 6A14 14 0 0 1 -14 6C-14 -6 -5 -14 0 -24z"/>
+                <path class="drop__body" d="M0 -24C5 -14 14 -6 14 6A14 14 0 0 1 -14 6C-14 -6 -5 -14 0 -24z"/>
+                <path class="drop__shine" d="M-7 2q-1 7 5 11"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <figcaption class="visually-hidden" id="scene-desc">A water droplet floats in the ocean near the shore. Land and a mountain rise to the right.</figcaption>
+      </figure>
+
+      <div class="steps">
+        <section class="step" id="stage-1" data-stage="1" tabindex="-1" aria-labelledby="stage-1-h">
+          <div class="step__card tl-card tl-card--accent">
+            <span class="tl-label">Stage 1 of 7</span>
+            <h2 class="step__title" id="stage-1-h">Meet the droplet</h2>
+            <p class="step__text">This is a water droplet floating in the ocean. Most of Earth’s water is in the oceans, but it doesn’t stay put. Water moves in a never-ending loop called the <strong class="key">water cycle</strong>. It travels from the ocean to the sky, to the land and back again. Let’s follow our droplet on its trip.</p>
+          </div>
+        </section>
+
+        <section class="step" id="stage-2" data-stage="2" tabindex="-1" aria-labelledby="stage-2-h">
+          <div class="step__card tl-card tl-card--accent">
+            <span class="tl-label">Stage 2 of 7</span>
+            <h2 class="step__title" id="stage-2-h">Warmed by the sun</h2>
+            <p class="step__text">The sun shines on the ocean and warms the water at the top. Warm water particles move faster. Some move so fast that they escape into the air as an invisible gas called water vapor. This change from liquid to gas is <strong class="key">evaporation</strong>. Our droplet rises into the sky.</p>
+          </div>
+        </section>
+
+        <section class="step" id="stage-3" data-stage="3" tabindex="-1" aria-labelledby="stage-3-h">
+          <div class="step__card tl-card tl-card--accent">
+            <span class="tl-label">Stage 3 of 7</span>
+            <h2 class="step__title" id="stage-3-h">Cooling into a cloud</h2>
+            <p class="step__text">High in the sky, the air is cold. As the water vapor cools, it turns back into tiny drops of liquid water. This change from gas to liquid is <strong class="key">condensation</strong>. Millions of tiny drops gather on specks of dust. Together, they make a cloud. Our droplet is part of it now.</p>
+          </div>
+        </section>
+
+        <section class="step" id="stage-4" data-stage="4" tabindex="-1" aria-labelledby="stage-4-h">
+          <div class="step__card tl-card tl-card--accent">
+            <span class="tl-label">Stage 4 of 7</span>
+            <h2 class="step__title" id="stage-4-h">Falling as rain</h2>
+            <p class="step__text">Wind pushes the cloud toward a mountain. Inside, tiny drops bump together and grow bigger and heavier. When they’re too heavy to float, they fall. Water that falls from clouds is called <strong class="key">precipitation</strong>. It can be rain, snow, sleet or hail. Our droplet falls as rain on the mountain.</p>
+          </div>
+        </section>
+
+        <section class="step" id="stage-5" data-stage="5" tabindex="-1" aria-labelledby="stage-5-h">
+          <div class="step__card tl-card tl-card--accent">
+            <span class="tl-label">Stage 5 of 7</span>
+            <h2 class="step__title" id="stage-5-h">Running downhill</h2>
+            <p class="step__text">Gravity pulls water downhill. Our droplet trickles down the mountain and joins a stream, and the stream flows into a river. Water that flows over the surface of the land is called <strong class="key">runoff</strong>. Rivers carry runoff a long way, often all the way to a lake or the sea.</p>
+          </div>
+        </section>
+
+        <section class="step" id="stage-6" data-stage="6" tabindex="-1" aria-labelledby="stage-6-h">
+          <div class="step__card tl-card tl-card--accent">
+            <span class="tl-label">Stage 6 of 7</span>
+            <h2 class="step__title" id="stage-6-h">Soaking into the ground</h2>
+            <p class="step__text">Near the shore, our droplet soaks into the soil. It trickles down through tiny spaces between bits of sand and rock. Water stored underground is called <strong class="key">groundwater</strong>. People pump it up from wells to drink. Groundwater moves slowly, sometimes for years, and some of it flows back to the sea.</p>
+          </div>
+        </section>
+
+        <section class="step" id="stage-7" data-stage="7" tabindex="-1" aria-labelledby="stage-7-h">
+          <div class="step__card tl-card tl-card--accent">
+            <span class="tl-label">Stage 7 of 7</span>
+            <h2 class="step__title" id="stage-7-h">Back to the ocean</h2>
+            <p class="step__text">At last, our droplet seeps out into the ocean. Water that gathers in oceans, lakes and ponds is called <strong class="key">collection</strong>. Our droplet is right back where it started. Soon the sun will warm it again, and the trip will repeat. The water cycle has no start and no end.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="quiz" class="quiz" aria-labelledby="quiz-h" tabindex="-1">
+      <span class="tl-label">Check for understanding</span>
+      <h2 id="quiz-h" class="tl-h2">Check your understanding</h2>
+      <p class="tl-lead">Answer 3 questions about the droplet’s journey. Choose an answer, then select Check answer. If it’s not quite right, you can try again.</p>
+
+      <div class="quiz__list">
+        <form class="tl-quiz tl-card" data-correct="b" novalidate>
+          <span class="tl-label">Question 1 of 3</span>
+          <fieldset class="tl-quiz__fieldset">
+            <legend class="tl-quiz__question">The sun warms the ocean, and some water rises into the air as a gas. What is this change called?</legend>
+            <label class="tl-option"><input class="tl-option__input" type="radio" name="q1" value="a" data-reason="Condensation is the opposite change: gas cooling back into liquid, the way clouds form."><span class="tl-option__letter">a</span><span class="tl-option__text">Condensation</span></label>
+            <label class="tl-option"><input class="tl-option__input" type="radio" name="q1" value="b" data-reason="Heat from the sun turns liquid water into water vapor, a gas, and that change is evaporation."><span class="tl-option__letter">b</span><span class="tl-option__text">Evaporation</span></label>
+            <label class="tl-option"><input class="tl-option__input" type="radio" name="q1" value="c" data-reason="Precipitation is water falling from clouds, but here the water is rising up from the ocean as a gas."><span class="tl-option__letter">c</span><span class="tl-option__text">Precipitation</span></label>
+          </fieldset>
+          <p class="tl-quiz__feedback" role="status" tabindex="-1"></p>
+          <div class="tl-quiz__actions"><button class="tl-btn tl-btn--primary" type="submit">Check answer</button></div>
+        </form>
+
+        <form class="tl-quiz tl-card" data-correct="a" novalidate>
+          <span class="tl-label">Question 2 of 3</span>
+          <fieldset class="tl-quiz__fieldset">
+            <legend class="tl-quiz__question">Why do the tiny drops in a cloud finally fall as rain?</legend>
+            <label class="tl-option"><input class="tl-option__input" type="radio" name="q2" value="a" data-reason="Tiny drops bump together and grow until they’re too heavy to float, so gravity pulls them down."><span class="tl-option__letter">a</span><span class="tl-option__text">They join together and get too heavy to float.</span></label>
+            <label class="tl-option"><input class="tl-option__input" type="radio" name="q2" value="b" data-reason="The sun’s heat lifts water up through evaporation; it doesn’t push drops down."><span class="tl-option__letter">b</span><span class="tl-option__text">The sun pushes them down to the ground.</span></label>
+            <label class="tl-option"><input class="tl-option__input" type="radio" name="q2" value="c" data-reason="Clouds don’t run out of room; drops fall when they grow too heavy for the air to hold up."><span class="tl-option__letter">c</span><span class="tl-option__text">The cloud runs out of room.</span></label>
+          </fieldset>
+          <p class="tl-quiz__feedback" role="status" tabindex="-1"></p>
+          <div class="tl-quiz__actions"><button class="tl-btn tl-btn--primary" type="submit">Check answer</button></div>
+        </form>
+
+        <form class="tl-quiz tl-card" data-correct="c" novalidate>
+          <span class="tl-label">Question 3 of 3</span>
+          <fieldset class="tl-quiz__fieldset">
+            <legend class="tl-quiz__question">A family pumps drinking water from a well. Where does that water come from?</legend>
+            <label class="tl-option"><input class="tl-option__input" type="radio" name="q3" value="a" data-reason="Runoff flows over the top of the land, but a well reaches deep underground."><span class="tl-option__letter">a</span><span class="tl-option__text">Runoff flowing over the land</span></label>
+            <label class="tl-option"><input class="tl-option__input" type="radio" name="q3" value="b" data-reason="Water vapor is a gas in the air, but a well reaches water stored deep underground."><span class="tl-option__letter">b</span><span class="tl-option__text">Water vapor in the air</span></label>
+            <label class="tl-option"><input class="tl-option__input" type="radio" name="q3" value="c" data-reason="Wells reach groundwater, the water that soaked into the ground and fills tiny spaces in soil and rock."><span class="tl-option__letter">c</span><span class="tl-option__text">Groundwater stored under the ground</span></label>
+          </fieldset>
+          <p class="tl-quiz__feedback" role="status" tabindex="-1"></p>
+          <div class="tl-quiz__actions"><button class="tl-btn tl-btn--primary" type="submit">Check answer</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>A Tideline Learning Studio lesson · Grade 6 science</p>
+  </footer>
+
+  <script src="lesson.js"></script>
+</body>
+</html>
