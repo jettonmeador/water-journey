@@ -29,6 +29,11 @@
 .s-cloud    { fill: var(--tl-color-surface); stroke: var(--tl-color-ink); stroke-width: 1.5; stroke-linejoin: round;
               transition: fill var(--tl-duration-fade) var(--tl-ease); }
 .s-arrowhead { fill: var(--tl-color-teal); }
+
+/* River reveal mask: lesson.js sets stroke-dashoffset from 1 (hidden) to 0 (whole river)
+   as the droplet travels down it. White in a mask means "show". */
+.river-mask { fill: none; stroke: var(--tl-color-surface); stroke-width: 22; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.river-mask.is-settling { transition: stroke-dashoffset var(--tl-duration-fade) var(--tl-ease); }
 .s-trail-head { fill: var(--tl-color-ink); }
 
 /* ---------- The droplet ---------- */
@@ -62,7 +67,7 @@
 [data-stage="2"] .sun-reach { transform: scale(1.25); }
 
 /* The cloud: forms over the ocean, drifts to the mountain, rains, then lightens */
-.cloud { transform: translate(410px, 200px); transition: transform var(--tl-duration-scene) var(--tl-ease); }
+.cloud { transform: translate(440px, 200px); transition: transform var(--tl-duration-scene) var(--tl-ease); }
 .cloud__shape { transform: scale(0); opacity: 0;
                 transition: transform var(--tl-duration-scene) var(--tl-ease), opacity var(--tl-duration-fade) var(--tl-ease); }
 [data-stage="3"] .cloud__shape { transform: scale(1); opacity: 1; }

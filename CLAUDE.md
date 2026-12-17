@@ -74,17 +74,22 @@ A grade 6 scrollytelling lesson on the water cycle. Copied from the brand kit: `
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The lesson: hero, 7 story stages with the inline SVG scene, and the 3-question quiz. |
-| `lesson.css` | Page layout (sticky scene, steps, stage buttons, quiz sizing). Tokens only. |
+| `index.html` | The lesson: hero, 7 story stages with the inline SVG scene, the 3-question quiz and the score summary. |
+| `fonts.css`, `fonts/` | Fraunces and Inter, hosted with the page (Latin subset, variable weight, SIL OFL licenses included). |
+| `lesson.css` | Page layout (sticky scene, steps, stage buttons, quiz and summary). Tokens only. |
 | `scene.css` | Fills, strokes and motion for the SVG scene. Colors come from tokens; SVG coordinates are illustration geometry. |
-| `lesson.js` | Stage tracking on scroll, camera and droplet movement, reduced-motion fades, quiz logic. No libraries. |
+| `lesson.js` | Stage tracking, camera framing, droplet travel and river reveal, reduced-motion fades, quiz logic. No libraries. |
 
 Project rules on top of the brand rules:
 
+- **Fonts are self-hosted** through `fonts.css` instead of the Google Fonts snippet in `tokens.css`, so the lesson makes no outside requests (school networks, offline use).
 - Body text is at least 18px (`--tl-text-reading`). Story text is 20px on desktop.
-- Each stage: 60 words or fewer, grade 5-6 reading level, exactly one bold key term (`<strong class="key">`).
-- Scene changes only through `data-stage` on the SVG plus the `STAGES` and `ROUTES` tables in `lesson.js`. Keep scene description text in `STAGES[].desc` in step with the art.
+- Each stage card: 60 words or fewer including any callout, grade 5-6 reading level, exactly one bold key term (`<strong class="key">`).
+- A stage starts when its card's top is two thirds of the way down the screen (a third of the way up), or as soon as the whole card is on screen.
+- Desktop cards sit half a screen apart (`--tl-story-gap`). On phones each card slides up and rests at the bottom of the screen; steps are 160% of a screen tall so the scene above gets a clear stretch.
+- Scene changes go through `data-stage` on the SVG plus the `STAGES` and `ROUTES` tables in `lesson.js`. `STAGES[].cam` is the area that must be in view; `viewFor()` fits it to the visible frame and keeps the sun, cloud, snowy peak, well top and droplet either fully in or fully out of frame. Keep `STAGES[].cloud` in step with the cloud positions in `scene.css`, and `STAGES[].desc` in step with the art.
+- The river is masked and drawn only as far as the droplet has travelled it (stage 5 on).
 - Under `prefers-reduced-motion`, nothing moves: scenes swap with a fade (`--tl-duration-fade`).
-- Tokens added here (`--tl-text-reading`, `--tl-duration-fade`, `--tl-duration-scene`) should be proposed upstream to the brand kit.
+- Tokens added here (`--tl-text-reading`, `--tl-duration-fade`, `--tl-duration-scene`, `--tl-story-gap`) should be proposed upstream to the brand kit.
 
-Check with `node scripts/check.cjs index.html`.
+Check with `node scripts/check.cjs index.html`. The check only sees the page as loaded, so also check the answered quiz and score summary by hand or script.

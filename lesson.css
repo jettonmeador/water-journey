@@ -88,11 +88,13 @@ body.tl-base { font-size: var(--tl-text-reading); }
 }
 
 .steps { padding: 0 var(--tl-space-6); }
+/* Desktop: cards sit about half a screen apart */
 .step {
-  min-height: 100vh; min-height: 100svh;
   display: flex; align-items: center;
-  padding: var(--tl-space-7) 0;
+  padding: calc(var(--tl-story-gap) / 2) 0;
 }
+.step:first-child { padding-top: calc(var(--tl-story-gap) / 2); }
+.step:last-child { padding-bottom: var(--tl-story-gap); }
 .step:focus { outline: none; }
 .step:focus-visible .step__card,
 .step:focus .step__card { outline: var(--tl-focus-width) solid var(--tl-focus); outline-offset: var(--tl-focus-offset); }
@@ -106,6 +108,12 @@ body.tl-base { font-size: var(--tl-text-reading); }
   margin: var(--tl-space-2) 0 var(--tl-space-4);
 }
 .step__text { margin: 0; font-size: var(--tl-text-md); line-height: var(--tl-leading-normal); color: var(--tl-text); }
+.step__extra { margin: var(--tl-space-5) 0 0; }
+.step__extra > summary { display: list-item; cursor: pointer; padding: var(--tl-space-1) 0; }
+.step__extra > summary:focus-visible { outline: var(--tl-focus-width) solid var(--tl-focus); outline-offset: var(--tl-focus-offset); }
+.step__extra p { font-size: var(--tl-text-reading); }
+.step__back { margin-top: var(--tl-space-5); align-self: flex-start; }
+
 .key {
   font-weight: var(--tl-weight-semibold);
   color: var(--tl-color-teal);
@@ -131,6 +139,23 @@ body.tl-base { font-size: var(--tl-text-reading); }
 .quiz .tl-option__status,
 .quiz .tl-quiz__feedback { font-size: var(--tl-text-reading); }
 .quiz .tl-quiz__feedback:empty { display: none; }
+.feedback__review { display: block; margin-top: var(--tl-space-2); }
+.feedback__review a, .summary__list a { color: var(--tl-link); font-weight: var(--tl-weight-medium); text-underline-offset: 3px; }
+.feedback__review a:hover, .summary__list a:hover { color: var(--tl-link-hover); }
+
+.quiz__summary { margin-top: var(--tl-space-6); }
+.summary { padding: var(--tl-space-5); }
+.summary:focus { outline: none; }
+.summary__score {
+  font-family: var(--tl-font-heading);
+  font-size: var(--tl-text-xl);
+  font-weight: var(--tl-weight-regular);
+  line-height: var(--tl-leading-snug);
+  margin: var(--tl-space-2) 0 var(--tl-space-3);
+}
+.summary__note { margin: 0 0 var(--tl-space-3); }
+.summary__list { margin: 0 0 var(--tl-space-5); padding-left: var(--tl-space-5); }
+.summary__list li + li { margin-top: var(--tl-space-2); }
 .quiz .tl-quiz__feedback:focus { outline: none; }
 
 .footer {
@@ -157,16 +182,34 @@ body.tl-base { font-size: var(--tl-text-reading); }
   .stage-nav__list { gap: var(--tl-space-1); }
   .stage-nav__now { display: none; }
 
+  /* Each card slides up, then rests at the bottom of the screen like a sheet
+     while the learner reads, so the upper part of the scene stays clear. */
   .steps {
     position: relative; z-index: 1;
     margin-top: -100vh; margin-top: -100svh;
-    padding: 0 var(--tl-space-4);
-    pointer-events: none; /* let taps reach the stage buttons between cards */
+    padding: 0;
+    pointer-events: none; /* let taps reach the stage buttons above the cards */
   }
-  .step { align-items: flex-end; padding: 0 0 var(--tl-space-5); }
-  .step__card { pointer-events: auto; padding: var(--tl-space-5) var(--tl-space-5) var(--tl-space-5); }
-  .step__title { font-size: var(--tl-text-lg); margin-bottom: var(--tl-space-3); }
-  .step__text { font-size: var(--tl-text-reading); }
+  /* Steps are taller than the screen so each card gets a stretch where it rests
+     alone and the scene above it is clear. */
+  .step, .step:first-child, .step:last-child {
+    min-height: 160vh; min-height: 160svh;
+    align-items: flex-end;
+    padding: 0;
+  }
+  .step__card {
+    position: sticky; bottom: 0;
+    max-width: none;
+    pointer-events: auto;
+    padding: var(--tl-space-4) var(--tl-space-4) var(--tl-space-5);
+    border-left: 0; border-right: 0; border-bottom: 0;
+    border-radius: 0;
+  }
+  .step__card .tl-label { display: none; } /* the stage buttons above already show the number */
+  .step__title { font-size: var(--tl-text-lg); margin: 0 0 var(--tl-space-2); }
+  .step__text { font-size: var(--tl-text-reading); line-height: 1.5; }
+  .step__extra { margin-top: var(--tl-space-3); padding: var(--tl-space-1) var(--tl-space-4); }
+  .step__extra > summary { min-height: 44px; display: list-item; padding: var(--tl-space-3) 0; }
 
   .quiz { padding: var(--tl-space-8) var(--tl-space-4) var(--tl-space-7); }
   .quiz .tl-quiz__question { font-size: var(--tl-text-md); }

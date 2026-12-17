@@ -135,6 +135,7 @@
   --tl-text-reading: 1.125rem; /* 18px  Minimum body size in lessons for grades 3-8 */
   --tl-duration-fade: 400ms;   /* Gentle fades. Kept under reduced motion: a fade is the calm alternative to movement */
   --tl-duration-scene: 1300ms; /* Illustration moves (camera, drifting cloud). Off under reduced motion */
+  --tl-story-gap: 50vh;        /* Space between text cards in a scroll story: about half a screen */
 }
 
 @media (prefers-reduced-motion: reduce) {

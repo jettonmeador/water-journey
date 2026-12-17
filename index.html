@@ -8,9 +8,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="components.css">
   <link rel="stylesheet" href="lesson.css">
@@ -72,6 +72,9 @@
             <marker id="trail-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
               <path class="s-trail-head" d="M0 0L10 5L0 10z"/>
             </marker>
+            <mask id="river-reveal" maskUnits="userSpaceOnUse" x="300" y="100" width="700" height="560">
+              <path class="river-mask" id="river-mask" pathLength="1" d="M877 238C860 290 840 330 820 370S760 470 700 530S620 557 560 557L440 558"/>
+            </mask>
             <clipPath id="ground-clip">
               <path d="M440 558L2200 558L2200 1600L20 1600z"/>
             </clipPath>
@@ -128,9 +131,11 @@
             </g>
 
             <!-- River down the mountain into the ocean -->
+            <g mask="url(#river-reveal)">
             <path class="s-river" id="river" d="M877 238C860 290 840 330 820 370S760 470 700 530S620 557 560 557L440 558"/>
             <g class="fx fx--flow">
               <path class="flow-dash" d="M877 238C860 290 840 330 820 370S760 470 700 530S620 557 560 557L440 558"/>
+            </g>
             </g>
             <g class="fx fx--trickle">
               <path class="trickle" d="M950 214C940 230 925 236 905 240"/>
@@ -214,7 +219,11 @@
           <div class="step__card tl-card tl-card--accent">
             <span class="tl-label">Stage 2 of 7</span>
             <h2 class="step__title" id="stage-2-h">Warmed by the sun</h2>
-            <p class="step__text">The sun shines on the ocean and warms the water at the top. Warm water particles move faster. Some move so fast that they escape into the air as an invisible gas called water vapor. This change from liquid to gas is <strong class="key">evaporation</strong>. Our droplet rises into the sky.</p>
+            <p class="step__text">The sun warms the top of the ocean. Warm water particles move faster, and some escape into the air as an invisible gas called water vapor. This change from liquid to gas is <strong class="key">evaporation</strong>. Our droplet rises, too.</p>
+            <details class="tl-callout tl-callout--tip step__extra" open>
+              <summary class="tl-callout__title">Did you know?</summary>
+              <p>Plants add water vapor, too. Their leaves give off water through tiny holes. This is <em>transpiration</em>.</p>
+            </details>
           </div>
         </section>
 
@@ -263,10 +272,10 @@
     <section id="quiz" class="quiz" aria-labelledby="quiz-h" tabindex="-1">
       <span class="tl-label">Check for understanding</span>
       <h2 id="quiz-h" class="tl-h2">Check your understanding</h2>
-      <p class="tl-lead">Answer 3 questions about the droplet’s journey. Choose an answer, then select Check answer. If it’s not quite right, you can try again.</p>
+      <p class="tl-lead">Answer 3 questions about the droplet’s journey. Choose an answer, then select Check answer. If it’s not quite right, you can review that stage and try again.</p>
 
       <div class="quiz__list">
-        <form class="tl-quiz tl-card" data-correct="b" novalidate>
+        <form class="tl-quiz tl-card" id="q1" data-correct="b" data-review="2" novalidate>
           <span class="tl-label">Question 1 of 3</span>
           <fieldset class="tl-quiz__fieldset">
             <legend class="tl-quiz__question">The sun warms the ocean, and some water rises into the air as a gas. What is this change called?</legend>
@@ -278,7 +287,7 @@
           <div class="tl-quiz__actions"><button class="tl-btn tl-btn--primary" type="submit">Check answer</button></div>
         </form>
 
-        <form class="tl-quiz tl-card" data-correct="a" novalidate>
+        <form class="tl-quiz tl-card" id="q2" data-correct="a" data-review="4" novalidate>
           <span class="tl-label">Question 2 of 3</span>
           <fieldset class="tl-quiz__fieldset">
             <legend class="tl-quiz__question">Why do the tiny drops in a cloud finally fall as rain?</legend>
@@ -290,7 +299,7 @@
           <div class="tl-quiz__actions"><button class="tl-btn tl-btn--primary" type="submit">Check answer</button></div>
         </form>
 
-        <form class="tl-quiz tl-card" data-correct="c" novalidate>
+        <form class="tl-quiz tl-card" id="q3" data-correct="c" data-review="6" novalidate>
           <span class="tl-label">Question 3 of 3</span>
           <fieldset class="tl-quiz__fieldset">
             <legend class="tl-quiz__question">A family pumps drinking water from a well. Where does that water come from?</legend>
@@ -301,6 +310,16 @@
           <p class="tl-quiz__feedback" role="status" tabindex="-1"></p>
           <div class="tl-quiz__actions"><button class="tl-btn tl-btn--primary" type="submit">Check answer</button></div>
         </form>
+      </div>
+
+      <div class="quiz__summary" role="status">
+        <section class="tl-card tl-card--accent summary" id="summary" aria-labelledby="summary-h" tabindex="-1" hidden>
+          <span class="tl-label">Your score</span>
+          <h3 class="summary__score" id="summary-h"></h3>
+          <p class="summary__note"></p>
+          <ul class="summary__list"></ul>
+          <div class="tl-btn-group"><button class="tl-btn tl-btn--secondary" type="button" id="quiz-restart">Try the quiz again</button></div>
+        </section>
       </div>
     </section>
   </main>

@@ -1,0 +1,27 @@
+/* =====================================================================
+   Tideline fonts, hosted with the page (no outside requests).
+   Fraunces (headings) and Inter (body), Latin subset, variable weight.
+   Both are SIL Open Font License 1.1: see fonts/OFL-*.txt.
+   Replaces the Google Fonts snippet at the top of tokens.css.
+   ===================================================================== */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('fonts/fraunces-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/fraunces-italic-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('fonts/inter-latin.woff2') format('woff2');
+}
