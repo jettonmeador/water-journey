@@ -1,0 +1,144 @@
+/* =====================================================================
+   The journey of a water droplet · Teacher guide
+   Screen and print layout. Requires tokens.css, components.css,
+   site.css and scene.css. Tokens only.
+   ===================================================================== */
+
+.teacher {
+  max-width: var(--tl-width-content);
+  margin: 0 auto;
+  padding: var(--tl-space-8) var(--tl-space-5) var(--tl-space-8);
+}
+.teacher:focus { outline: none; }
+.t-intro { max-width: var(--tl-width-text); }
+.t-intro .tl-label { font-size: var(--tl-text-sm); }
+.t-intro .tl-h1 { margin-top: var(--tl-space-3); }
+.t-intro .tl-lead { color: var(--tl-text); }
+
+.t-facts { display: grid; gap: var(--tl-space-2); margin: 0 0 var(--tl-space-5); }
+.t-facts div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--tl-space-3); }
+.t-facts dt { font-weight: var(--tl-weight-semibold); }
+.t-facts dd { margin: 0; }
+.t-warning { margin-bottom: var(--tl-space-5); }
+
+.t-section { margin-top: var(--tl-space-8); }
+.t-section > p, .t-section > ul { max-width: var(--tl-width-text); }
+.t-section h2 {
+  font-family: var(--tl-font-heading);
+  font-size: var(--tl-text-2xl);
+  font-weight: var(--tl-weight-regular);
+  line-height: var(--tl-leading-tight);
+  letter-spacing: var(--tl-tracking-tight);
+  margin: 0 0 var(--tl-space-4);
+  padding-top: var(--tl-space-5);
+  border-top: var(--tl-border-hairline) solid var(--tl-border);
+}
+.t-section h3 {
+  font-family: var(--tl-font-heading);
+  font-size: var(--tl-text-lg);
+  font-weight: var(--tl-weight-semibold);
+  line-height: var(--tl-leading-snug);
+  margin: var(--tl-space-5) 0 var(--tl-space-2);
+}
+.t-section li + li { margin-top: var(--tl-space-2); }
+.t-section .tl-callout { margin: var(--tl-space-5) 0; }
+
+.t-standard {
+  max-width: var(--tl-width-text);
+  padding: var(--tl-space-4) var(--tl-space-5);
+  background: var(--tl-bg-raised);
+  border: var(--tl-border-hairline) solid var(--tl-border);
+  border-top: var(--tl-border-accent) solid var(--tl-accent);
+  border-radius: var(--tl-radius-sm);
+  margin-bottom: var(--tl-space-4);
+}
+.t-standard p { margin: 0; }
+.t-standard__code { font-weight: var(--tl-weight-semibold); color: var(--tl-color-teal); }
+.t-standard__text { font-family: var(--tl-font-heading); font-size: var(--tl-text-md); line-height: 1.4; margin-top: var(--tl-space-1); }
+
+/* ---------- Scenes grid ---------- */
+.t-scenes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--tl-space-6) var(--tl-space-5);
+  margin-top: var(--tl-space-5);
+}
+.t-scene { margin: 0; break-inside: avoid; }
+.t-scene__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border: var(--tl-border-hairline) solid var(--tl-border);
+  border-radius: var(--tl-radius-sm);
+}
+/* The guide shows still pictures: no looping or moving parts */
+.t-scene__art, .t-scene__art * { animation: none !important; transition: none !important; }
+.t-scene figcaption { margin-top: var(--tl-space-3); }
+.t-scene figcaption .tl-label { display: block; font-size: var(--tl-text-sm); }
+.t-scene__title { display: block; font-family: var(--tl-font-heading); font-size: var(--tl-text-lg); line-height: var(--tl-leading-snug); margin: var(--tl-space-1) 0; }
+.t-scene__term { margin: 0; }
+
+/* ---------- Key terms ---------- */
+.t-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--tl-space-6); margin: var(--tl-space-4) 0 0; }
+.t-terms div { padding: var(--tl-space-3) 0; border-bottom: var(--tl-border-hairline) solid var(--tl-border); break-inside: avoid; }
+.t-terms dt { font-weight: var(--tl-weight-semibold); color: var(--tl-color-teal); }
+.t-terms dd { margin: var(--tl-space-1) 0 0; }
+.t-stage { margin-left: var(--tl-space-2); font-size: var(--tl-text-sm); font-weight: var(--tl-weight-regular); color: var(--tl-text-muted); }
+
+/* ---------- Answers ---------- */
+.t-answer { max-width: var(--tl-width-text); margin-top: var(--tl-space-6); break-inside: avoid; }
+.t-answer__q { font-family: var(--tl-font-heading); font-size: var(--tl-text-md); line-height: 1.4; margin: var(--tl-space-1) 0 var(--tl-space-3); }
+.t-answer__options { list-style: none; margin: 0; padding: 0; border-top: var(--tl-border-hairline) solid var(--tl-border); }
+.t-answer__options li { margin: 0; padding: var(--tl-space-3) var(--tl-space-3) var(--tl-space-3) var(--tl-space-4); border-bottom: var(--tl-border-hairline) solid var(--tl-border); }
+.t-answer__options li.is-correct { background: var(--tl-color-teal-tint); box-shadow: inset 3px 0 0 var(--tl-color-success); }
+.t-answer__choice { font-weight: var(--tl-weight-medium); }
+.t-answer__letter { font-family: var(--tl-font-heading); font-style: italic; margin-right: var(--tl-space-2); }
+.t-answer__flag { margin-left: var(--tl-space-2); font-weight: var(--tl-weight-semibold); color: var(--tl-color-success); white-space: nowrap; }
+.t-answer__reason { display: block; margin-top: var(--tl-space-1); color: var(--tl-text-muted); }
+.t-answer__stage { margin: var(--tl-space-2) 0 0; color: var(--tl-text-muted); }
+
+@media screen and (max-width: 760px) {
+  .teacher { padding: var(--tl-space-7) var(--tl-space-4); }
+  .t-scenes, .t-terms { grid-template-columns: minmax(0, 1fr); }
+  .t-facts div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  /* A printed guide is for teachers: document-sized text, not the 18px screen minimum for children */
+  body.tl-base { background: var(--tl-color-surface); font-size: var(--tl-text-sm); line-height: 1.5; }
+  .t-section li + li { margin-top: var(--tl-space-1); }
+  .t-standard__text { font-size: var(--tl-text-base); }
+  .t-answer__q { font-size: var(--tl-text-base); margin-bottom: var(--tl-space-2); }
+  .t-answer__options li { padding: var(--tl-space-2) var(--tl-space-3); }
+  .tl-label, .t-scene figcaption .tl-label { font-size: var(--tl-text-xs); }
+  /* The caution is about sharing links, which only matters on screen */
+  .skip-link, .tl-nav, .t-actions, .t-warning, .site-footer__links { display: none; }
+  p, li, dd { orphans: 3; widows: 3; }
+  .teacher { max-width: none; padding: 0; }
+  .t-intro .tl-h1 { font-size: var(--tl-text-xl); margin-bottom: var(--tl-space-3); }
+  .t-intro .tl-accent-rule { margin-bottom: var(--tl-space-3); }
+  .t-intro .tl-lead { font-size: var(--tl-text-sm); margin-bottom: var(--tl-space-3); }
+  .t-facts { margin-bottom: 0; }
+  .t-section .tl-callout { margin: var(--tl-space-3) 0; }
+  .t-section h3 { margin-top: var(--tl-space-3); }
+  .t-section { margin-top: var(--tl-space-6); }
+  .t-section h2 { font-size: var(--tl-text-xl); }
+  #stages, .t-section--answers { break-before: page; }
+  .t-section .tl-callout, .t-standard, .t-terms div { break-inside: avoid; }
+  /* All 7 scenes fit on one page, 3 to a row */
+  .t-scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--tl-space-4); margin-top: var(--tl-space-3); }
+  .t-scene figcaption { margin-top: var(--tl-space-2); }
+  .t-scene__title { font-size: var(--tl-text-base); font-weight: var(--tl-weight-semibold); }
+  .t-scene figcaption .tl-label { font-size: var(--tl-text-xs); }
+  .t-terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .t-answer { margin-top: var(--tl-space-3); }
+  .t-answer h3 { margin-top: 0; }
+  h2, h3, dt, .t-answer__q { break-after: avoid; }
+  .t-section h2 + *, .t-section h2 + p + * { break-before: avoid; }
+  .t-section > p { margin: 0 0 var(--tl-space-3); }
+  /* Keep the scene colors and tinted boxes when printing */
+  .t-scene__art, .tl-callout, .t-standard, .t-answer__options li.is-correct { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .site-footer { padding: var(--tl-space-5) 0 0; break-inside: avoid; }
+}

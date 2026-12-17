@@ -79,6 +79,12 @@ A grade 6 scrollytelling lesson on the water cycle. Copied from the brand kit: `
 | `lesson.css` | Page layout (sticky scene, steps, stage buttons, quiz and summary). Tokens only. |
 | `scene.css` | Fills, strokes and motion for the SVG scene. Colors come from tokens; SVG coordinates are illustration geometry. |
 | `lesson.js` | Stage tracking, camera framing, droplet travel and river reveal, reduced-motion fades, quiz logic. No libraries. |
+| `site.css` | Parts shared by every page: base text size, skip link, footer, plain text pages. Tokens only. |
+| `teacher.html`, `teacher.css` | Printable teacher page: standard, key terms, all 7 scenes, quiz answers with reasons. Print styles included. |
+| `credits.html`, `accessibility.html` | Font credits and the accessibility statement, linked from every footer. |
+| `share.png` | Link preview image (1200×630) for Classroom, Teams and Slack. Generated. |
+| `scripts/build-assets.cjs` | Rebuilds the teacher page scenes and answers (between the `generated:` markers) and `share.png` from `index.html`. |
+| `TEST-PLAN.md` | What has been tested and what hasn't. Update it with each round of testing. |
 
 Project rules on top of the brand rules:
 
@@ -90,6 +96,11 @@ Project rules on top of the brand rules:
 - Scene changes go through `data-stage` on the SVG plus the `STAGES` and `ROUTES` tables in `lesson.js`. `STAGES[].cam` is the area that must be in view; `viewFor()` fits it to the visible frame and keeps the sun, cloud, snowy peak, well top and droplet either fully in or fully out of frame. Keep `STAGES[].cloud` in step with the cloud positions in `scene.css`, and `STAGES[].desc` in step with the art.
 - The river is masked and drawn only as far as the droplet has travelled it (stage 5 on).
 - Under `prefers-reduced-motion`, nothing moves: scenes swap with a fade (`--tl-duration-fade`).
-- Tokens added here (`--tl-text-reading`, `--tl-duration-fade`, `--tl-duration-scene`, `--tl-story-gap`) should be proposed upstream to the brand kit.
+- `--tl-text-reading`, `--tl-duration-fade`, `--tl-duration-scene` and `--tl-story-gap` started here and are now in the brand kit. `tokens.css` is an exact copy of the brand kit's: change tokens there first, then copy.
+- After changing the scene, stage text or quiz, run `node scripts/build-assets.cjs` so the teacher page and `share.png` match. Don't edit between the `generated:` markers by hand.
+- Every page has `<meta name="robots" content="noindex">`. Don't add a `robots.txt` Disallow: it would stop search engines seeing the noindex and can block link-preview bots.
+- The share tags use `https://jettonmeador.github.io/water-journey/`. Change `og:url` and `og:image` on every page if the address changes.
+- Don't link the teacher page from the lesson: it has the quiz answers.
+- Update the "Last updated" date in every footer (and the review date in `accessibility.html`) when you publish changes.
 
-Check with `node scripts/check.cjs index.html`. The check only sees the page as loaded, so also check the answered quiz and score summary by hand or script.
+Check with `node scripts/check.cjs index.html teacher.html credits.html accessibility.html`. The check only sees the page as loaded, so also check the answered quiz and score summary by hand or script.

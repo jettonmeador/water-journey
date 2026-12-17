@@ -352,6 +352,14 @@
   setStage(1, true);
   stageFromScroll();
 
+  // For scripts/build-assets.cjs: draw one stage as a still picture, framed for
+  // the scene's current size (used for the teacher guide and the share image).
+  window.dropletScene = {
+    show: function (n) { fr = frame(); setStage(n, true); },
+    describe: function (n) { return STAGES[n - 1].desc; },
+    name: function (n) { return STAGES[n - 1].name; }
+  };
+
   /* ---------- Check for understanding ---------- */
   var forms = Array.prototype.slice.call(document.querySelectorAll('form.tl-quiz'));
   var summary = document.getElementById('summary');

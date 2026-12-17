@@ -1,0 +1,66 @@
+/* =====================================================================
+   The journey of a water droplet · Shared page parts
+   Used by every page: index, teacher guide, credits, accessibility.
+   Requires tokens.css and components.css. Tokens only.
+   ===================================================================== */
+
+body.tl-base { font-size: var(--tl-text-reading); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; z-index: 30;
+  left: var(--tl-space-4); top: var(--tl-space-2);
+  padding: var(--tl-space-2) var(--tl-space-4);
+  background: var(--tl-bg-raised); color: var(--tl-link);
+  border: var(--tl-border-hairline) solid var(--tl-border-control);
+  border-radius: var(--tl-radius-sm);
+  transform: translateY(-300%);
+}
+.skip-link:focus { transform: none; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: var(--tl-border-hairline) solid var(--tl-border);
+  padding: var(--tl-space-7) var(--tl-space-5) var(--tl-space-8);
+  color: var(--tl-text-muted);
+}
+.site-footer__inner {
+  max-width: var(--tl-width-content);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--tl-space-4) var(--tl-space-7);
+  align-items: start;
+}
+.site-footer p { margin: 0; }
+.site-footer__made { display: flex; align-items: center; gap: var(--tl-space-3); flex-wrap: wrap; color: var(--tl-text); }
+.site-footer__made img { display: block; height: 40px; width: auto; }
+.site-footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--tl-space-2); }
+.site-footer__links a { display: inline-block; padding: var(--tl-space-2) 0; }
+.site-footer__meta { display: grid; gap: var(--tl-space-2); }
+@media screen and (max-width: 760px) {
+  .site-footer { padding: var(--tl-space-6) var(--tl-space-4) var(--tl-space-7); }
+  .site-footer__inner { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Plain text pages (credits, accessibility) ---------- */
+.page {
+  max-width: var(--tl-width-text);
+  margin: 0 auto;
+  padding: var(--tl-space-8) var(--tl-space-5) var(--tl-space-8);
+}
+.page .tl-label { font-size: var(--tl-text-sm); }
+.page .tl-h1 { margin-top: var(--tl-space-3); }
+.page h2 { font-family: var(--tl-font-heading); font-size: var(--tl-text-xl); font-weight: var(--tl-weight-regular); line-height: var(--tl-leading-snug); margin: var(--tl-space-7) 0 var(--tl-space-3); }
+.page h3 { font-family: var(--tl-font-heading); font-size: var(--tl-text-lg); font-weight: var(--tl-weight-semibold); line-height: var(--tl-leading-snug); margin: var(--tl-space-5) 0 var(--tl-space-2); }
+.page p, .page li { max-width: var(--tl-measure); }
+.page li + li { margin-top: var(--tl-space-2); }
+@media screen and (max-width: 760px) {
+  .page { padding: var(--tl-space-7) var(--tl-space-4); }
+}

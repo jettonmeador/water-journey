@@ -4,7 +4,7 @@
   "private": true,
   "description": "The journey of a water droplet: a Tideline scrollytelling lesson on the water cycle",
   "scripts": {
-    "check": "node scripts/check.cjs index.html"
+    "check": "node scripts/check.cjs index.html teacher.html credits.html accessibility.html"
   },
   "devDependencies": {
     "playwright": "^1.49.0"

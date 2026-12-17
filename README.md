@@ -8,7 +8,20 @@ Open `index.html` in a browser. No build step, no libraries and no outside reque
 
 ```bash
 npm install          # Playwright, for the brand check
-npm run check
+npm run check        # all 4 pages
 ```
+
+## Other pages
+
+- `teacher.html`: printable teacher notes with the standard (NGSS MS-ESS2-4), key terms, all 7 scenes and the quiz answers. Not linked from the lesson; share it with teachers directly.
+- `credits.html` and `accessibility.html`: font credits and the accessibility statement.
+
+After changing the scene, stage text or quiz, rebuild the teacher page scenes and share image:
+
+```bash
+node scripts/build-assets.cjs
+```
+
+`TEST-PLAN.md` records what has been tested and what hasn't.
 
 See `CLAUDE.md` for the brand rules and project notes.

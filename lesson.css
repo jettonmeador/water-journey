@@ -4,26 +4,6 @@
    for color, type, spacing, radius or shadow.
    ===================================================================== */
 
-body.tl-base { font-size: var(--tl-text-reading); }
-
-.visually-hidden {
-  position: absolute !important;
-  width: 1px; height: 1px;
-  margin: -1px; padding: 0; border: 0;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-}
-
-.skip-link {
-  position: absolute; z-index: 30;
-  left: var(--tl-space-4); top: var(--tl-space-2);
-  padding: var(--tl-space-2) var(--tl-space-4);
-  background: var(--tl-bg-raised); color: var(--tl-link);
-  border: var(--tl-border-hairline) solid var(--tl-border-control);
-  border-radius: var(--tl-radius-sm);
-  transform: translateY(-300%);
-}
-.skip-link:focus { transform: none; }
-
 /* ---------- Hero ---------- */
 .hero {
   max-width: var(--tl-width-content);
@@ -158,13 +138,6 @@ body.tl-base { font-size: var(--tl-text-reading); }
 .summary__list li + li { margin-top: var(--tl-space-2); }
 .quiz .tl-quiz__feedback:focus { outline: none; }
 
-.footer {
-  border-top: var(--tl-border-hairline) solid var(--tl-border);
-  padding: var(--tl-space-6) var(--tl-space-5);
-  text-align: center;
-  color: var(--tl-text-muted);
-}
-.footer p { margin: 0; }
 
 /* ---------- Phones and small tablets: scene on top, cards scroll over it ---------- */
 @media (max-width: 760px) {
